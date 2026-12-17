@@ -1,2 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://paramount.example/about/</loc></url><url><loc>https://paramount.example/basement-renovations/</loc></url><url><loc>https://paramount.example/bathroom-renovations/</loc></url><url><loc>https://paramount.example/contact/</loc></url><url><loc>https://paramount.example/drywall-painting/</loc></url><url><loc>https://paramount.example/flooring/</loc></url><url><loc>https://paramount.example/full-home-renovations/</loc></url><url><loc>https://paramount.example/garage-renovations/</loc></url><url><loc>https://paramount.example/</loc></url><url><loc>https://paramount.example/kitchen-renovations/</loc></url><url><loc>https://paramount.example/our-process/</loc></url><url><loc>https://paramount.example/privacy-policy/</loc></url><url><loc>https://paramount.example/projects/</loc></url><url><loc>https://paramount.example/services/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://paramount-renos.pages.dev/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/about/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/basement-renovations/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/bathroom-renovations/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/contact/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/drywall-painting/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/flooring/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/full-home-renovations/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/garage-renovations/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/kitchen-renovations/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/our-process/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/privacy-policy/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/projects/</loc></url>
+  <url><loc>https://paramount-renos.pages.dev/services/</loc></url>
+</urlset>

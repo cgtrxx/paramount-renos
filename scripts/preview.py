@@ -90,7 +90,7 @@ def handler(directory):
             for pattern, values in header_rules:
                 if fnmatch.fnmatchcase(route, pattern):
                     headers.update(values)
-            if status == 404:
+            if status == 404 or name.endswith('.html'):
                 headers['X-Robots-Tag'] = 'noindex'
             if location:
                 headers['Location'] = location

@@ -1,6 +1,6 @@
 {
-  "domain": "https://paramount.example",
-  "mode": "prototype",
+  "domain": "https://paramount-renos.pages.dev",
+  "mode": "production",
   "pages": [
     "404.html",
     "about/index.html",
@@ -53,53 +53,67 @@
       "WebPage"
     ],
     "about/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ],
     "basement-renovations/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "bathroom-renovations/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "contact/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ],
     "drywall-painting/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "flooring/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "full-home-renovations/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "garage-renovations/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "index.html": [
-      "WebPage"
+      "WebPage",
+      "HomeAndConstructionBusiness"
     ],
     "kitchen-renovations/index.html": [
       "WebPage",
-      "FAQPage"
+      "FAQPage",
+      "BreadcrumbList"
     ],
     "our-process/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ],
     "privacy-policy/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ],
     "projects/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ],
     "services/index.html": [
-      "WebPage"
+      "WebPage",
+      "BreadcrumbList"
     ]
   },
   "shared_jsonld_types": [],
@@ -154,7 +168,6 @@
     "Cross-Origin-Resource-Policy": "same-origin",
     "Cross-Origin-Opener-Policy": "same-origin",
     "Cross-Origin-Embedder-Policy": "require-corp",
-    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()",
-    "X-Robots-Tag": "noindex, nofollow"
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()"
   }
 }

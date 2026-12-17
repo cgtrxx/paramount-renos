@@ -48,10 +48,11 @@ class GateTests(unittest.TestCase):
         self.change('index.html','"@context":','BROKEN "@context":');self.gate('jsonld')
 
     def test_wrong_page_url_rejected(self):
-        self.change('index.html','"url": "https://paramount.example/"','"url": "https://paramount.example/wrong"');self.gate('jsonld')
+        domain=json.loads((self.root/'site.config.json').read_text())['domain']
+        self.change('index.html',f'"url": "{domain}/"',f'"url": "{domain}/wrong"');self.gate('jsonld')
 
-    def test_prototype_indexing_regression_rejected(self):
-        self.change('index.html','content="noindex,nofollow"','content="index,follow"');self.gate('seo')
+    def test_production_indexing_regression_rejected(self):
+        self.change('index.html','content="index,follow,max-image-preview:large"','content="noindex,nofollow"');self.gate('seo')
 
     def test_missing_canonical_rejected(self):
         self.change('about/index.html','rel="canonical"','rel="alternate"');self.gate('seo')

@@ -16,6 +16,12 @@ values = {key: collections.defaultdict(list) for key in ('title', 'description',
 mode = CONFIG['mode']
 if mode not in ('prototype', 'production'):
     errors.append('mode must be prototype or production')
+if mode == 'production':
+    if urlsplit(domain).scheme != 'https' or not urlsplit(domain).hostname or urlsplit(domain).hostname.endswith('.example'):
+        errors.append('production requires a public HTTPS canonical domain')
+    if any(name.lower() == 'x-robots-tag' and re.search(r'\b(?:noindex|none)\b', value, re.I)
+           for name, value in CONFIG.get('response_headers', {}).items()):
+        errors.append('production response headers must allow indexing')
 for path in files:
     source = text(path)
     doc = document(source)
