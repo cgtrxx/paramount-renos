@@ -82,7 +82,10 @@
           <div class="form-panel">
             <h3>Request an estimate</h3>
             <p>Tell us a little about your space.</p>
-            <form id="estimate-form" class="estimate-form" novalidate>
+            <form id="estimate-form" class="estimate-form" action="https://api.web3forms.com/submit" method="post">
+              <input type="hidden" name="access_key" value="186401a8-a4fa-46f1-89d3-dc78526ee345" />
+              <input type="hidden" name="subject" value="Paramount Renovations estimate request" />
+              <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-label="Leave unchecked" />
               <div class="form-row">
                 <label>Full name <span>*</span><input type="text" name="name" autocomplete="name" required placeholder="Your name" /></label><label>Phone number <span>*</span><input name="phone" type="tel" autocomplete="tel" required placeholder="(905) 555-0123" /></label>
               </div>
@@ -117,9 +120,9 @@
                 >
               </div>
               <label>Tell us about your project <span>*</span><textarea name="description" required rows="5" placeholder="What would you like to change? Anything important we should know?"></textarea></label>
-              <p class="form-help">Prototype preview: submissions are not sent yet. A secure form endpoint must be configured before launch.</p>
+              <p class="form-help">Your request is sent through Web3Forms so Paramount Renovations can follow up.</p>
               <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-              <button class="btn" type="submit">Review Request <span aria-hidden="true">↗</span></button>
+              <button class="btn" type="submit">Send Estimate Request <span aria-hidden="true">↗</span></button>
             </form>
           </div>
         </div>
