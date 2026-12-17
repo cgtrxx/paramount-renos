@@ -6,6 +6,7 @@
     "about/index.html",
     "basement-renovations/index.html",
     "bathroom-renovations/index.html",
+    "condo-renovations/index.html",
     "contact/index.html",
     "drywall-painting/index.html",
     "flooring/index.html",
@@ -114,6 +115,11 @@
     "services/index.html": [
       "WebPage",
       "BreadcrumbList"
+    ],
+    "condo-renovations/index.html": [
+      "WebPage",
+      "FAQPage",
+      "BreadcrumbList"
     ]
   },
   "shared_jsonld_types": [],
@@ -124,7 +130,8 @@
     "flooring/index.html",
     "full-home-renovations/index.html",
     "garage-renovations/index.html",
-    "kitchen-renovations/index.html"
+    "kitchen-renovations/index.html",
+    "condo-renovations/index.html"
   ],
   "shared_blocks": {
     "nav": "nav-links",
@@ -157,7 +164,8 @@
     "privacy-policy/index.html": "/privacy-policy/",
     "projects/index.html": "/projects/",
     "services/index.html": "/services/",
-    "404.html": "/404"
+    "404.html": "/404",
+    "condo-renovations/index.html": "/condo-renovations/"
   },
   "asset_url_prefix": "/",
   "response_headers": {

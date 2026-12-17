@@ -2015,3 +2015,31 @@ p {
   position: absolute;
   inset: 0;
 }
+
+/* Condo planning overview */
+.condo-plan-intro {
+  max-width: 60ch;
+  margin: 16px 0 0;
+  font-size: 1.125rem;
+}
+.condo-plan-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: clamp(16px, 2.5vw, 32px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.condo-plan-option {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--line);
+  background: var(--pale);
+}
+.condo-plan-option h3 {
+  margin: 0;
+}
+.condo-plan-option p {
+  flex: 1;
+  margin: 14px 0 22px;
+}
+
