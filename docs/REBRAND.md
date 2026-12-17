@@ -14,7 +14,7 @@ Update current brand references in README, release notes, CI/CD documentation, t
 
 ## Deliberate exceptions and boundaries
 
-The original Everstone name remains only in this provenance documentation and third-party artwork notices. Historical Git commits are not rewritten. Original logo artwork may still contain that name in its pixels, intentionally pending separate artwork review.
+The original Everstone name remains only in this provenance documentation and third-party artwork notices. Historical Git commits are not rewritten. The retained PNG contains the Everstone wordmark in its pixels. The header still crops to the architectural symbol. The full PNG is excluded from business structured data pending artwork review.
 
 Retained artwork SHA-256:
 
