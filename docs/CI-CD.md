@@ -25,8 +25,8 @@ External setup remains unverified: connect Pages, configure actual hostname, set
 
 ## Paramount adapters
 
-- Nested directory-index routes, native details/summary FAQs and existing local-only form. No Boyd identity or form credentials copied.
+- Nested directory-index routes, native details/summary FAQs and a Web3Forms estimate form.
 - Approved stylesheet preserved. Reviewed initial baseline: 86 existing override occurrences across 64 signatures. Never automatically regenerate it.
 - Sharing image is a 1200x630 text-only Paramount Renovations card with configured dimensions/hash. Logo artwork is unchanged pending separate brand-board review.
 - Domain remains reserved https://paramount.example with prototype noindex and disallowing robots policy. Replace hostname and review indexing before launch.
-- Same-origin security policy blocks external subresources and connections. A real form backend requires policy review and delivery tests.
+- The security policy permits form posts and fetch requests to api.web3forms.com. The form fixtures mock that endpoint.

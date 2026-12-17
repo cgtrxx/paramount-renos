@@ -46,7 +46,8 @@ class ArtifactTests(unittest.TestCase):
             self.assertIn('/'+name+'\n  Cache-Control: public, max-age=31536000, immutable',headers)
         for name in self.config['routes'].values():
             self.assertIn(name+'\n  Cache-Control: public, max-age=0, must-revalidate',headers)
-        self.assertIn("connect-src 'none'",headers)
+        self.assertIn("connect-src https://api.web3forms.com",headers)
+        self.assertIn("form-action https://api.web3forms.com",headers)
         self.assertIn('X-Content-Type-Options: nosniff',headers)
         image=self.config['sharing']['default']['image']
         self.assertEqual((self.output/image).read_bytes(),(ROOT/image).read_bytes())
