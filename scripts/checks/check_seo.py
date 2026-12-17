@@ -5,12 +5,17 @@ import sys
 import xml.etree.ElementTree as ET
 from common import ROOT, CONFIG, pages, text, document, norm, route, finish
 
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from sharing import validate_sharing
 
 errors = []
 files = pages()
 domain = CONFIG['domain'].rstrip('/')
+documents = {route(page_name(path)): document(text(path)) for path in files}
+fragment_targets = {
+    url: {node.attrs['id'] for node in doc.find() if 'id' in node.attrs}
+    for url, doc in documents.items()
+}
 reference = text(ROOT / CONFIG['reference_page'])
 values = {key: collections.defaultdict(list) for key in ('title', 'description', 'h1')}
 mode = CONFIG['mode']
@@ -24,10 +29,16 @@ if mode == 'production':
         errors.append('production response headers must allow indexing')
 for path in files:
     source = text(path)
-    doc = document(source)
+    page_route = route(page_name(path))
+    doc = documents[page_route]
     validate_sharing(path, doc, errors)
     for link in doc.find('a'):
         href = urlsplit(link.attrs.get('href', ''))
+        destination = urlsplit(urljoin(domain + page_route, link.attrs.get('href', '')))
+        if destination.fragment and destination.netloc == urlsplit(domain).netloc:
+            targets = fragment_targets.get(destination.path)
+            if targets is None or unquote(destination.fragment) not in targets:
+                errors.append(f'{page_name(path)}: missing fragment target {destination.path}#{destination.fragment}')
         if not href.netloc or href.netloc == urlsplit(domain).netloc:
             if href.path.lstrip('/') in CONFIG['pages']:
                 errors.append(f'{page_name(path)}: internal link must use canonical route: {href.path}')

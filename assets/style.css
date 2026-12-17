@@ -2043,3 +2043,9 @@ p {
   margin: 14px 0 22px;
 }
 
+
+/* Clear the sticky quote banner when navigating to a section. */
+#main,
+#estimate-form {
+  scroll-margin-block-start: 5.5rem;
+}
