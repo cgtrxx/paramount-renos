@@ -2043,18 +2043,3 @@ p {
   margin: 14px 0 22px;
 }
 
-.condo-hero-actions {
-  flex-wrap: wrap;
-  gap: 14px;
-}
-.btn.btn-condo {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--white);
-}
-.btn-condo span {
-  color: var(--sky);
-}
-.btn.btn-condo:hover {
-  background: var(--deep);
-}
