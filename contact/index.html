@@ -100,9 +100,9 @@
             </div>
           </div>
           <div class="form-panel">
-            <h3>Request an estimate</h3>
+            <h3 id="estimate-form">Request an estimate</h3>
             <p>Tell us a little about your space.</p>
-            <form id="estimate-form" class="estimate-form" action="https://api.web3forms.com/submit" method="post">
+            <form class="estimate-form" aria-labelledby="estimate-form" action="https://api.web3forms.com/submit" method="post">
               <input type="hidden" name="access_key" value="186401a8-a4fa-46f1-89d3-dc78526ee345" />
               <input type="hidden" name="subject" value="Paramount Renovations estimate request" />
               <input type="checkbox" name="botcheck" hidden tabindex="-1" aria-label="Leave unchecked" />

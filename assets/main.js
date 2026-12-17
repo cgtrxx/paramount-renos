@@ -26,7 +26,7 @@
   }
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
-  const form = document.querySelector('#estimate-form');
+  const form = document.querySelector('form.estimate-form');
   if (form) {
     const status = document.querySelector('#form-status');
     const submitButton = form.querySelector('button[type="submit"]');

@@ -21,7 +21,7 @@ function harness({ valid = true, bot = false, statusCode = 200, success = true, 
   };
   const data = new Map([['name', 'Test Customer'], ['email', 'test@example.com']]);
   if (bot) data.set('botcheck', 'on');
-  const document = { querySelector: selector => selector === '#estimate-form' ? form : selector === '#form-status' ? status : null };
+  const document = { querySelector: selector => selector === 'form.estimate-form' ? form : selector === '#form-status' ? status : null };
   vm.runInNewContext(source, {
     document, Date, AbortSignal,
     FormData: function () { return data; },
@@ -69,7 +69,7 @@ test('preserves the draft and allows retry after provider or network errors', as
   }
 });
 test('form has a native Web3Forms POST and a hidden honeypot', () => {
-  assert.match(html, /id="estimate-form"[^>]+action="https:\/\/api\.web3forms\.com\/submit" method="post"/);
+  assert.match(html, /class="estimate-form" aria-labelledby="estimate-form"[^>]+action="https:\/\/api\.web3forms\.com\/submit" method="post"/);
   assert.match(html, /name="access_key" value="[0-9a-f-]{36}"/);
   assert.match(html, /type="checkbox" name="botcheck" hidden/);
   assert.match(html, /role="status" aria-live="polite"/);
