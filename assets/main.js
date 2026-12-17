@@ -28,18 +28,46 @@
   if (year) year.textContent = new Date().getFullYear();
   const form = document.querySelector('#estimate-form');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const status = document.querySelector('#form-status');
+    const submitButton = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const status = document.querySelector('#form-status');
+      if (submitButton.disabled) return;
       if (!form.checkValidity()) {
         status.textContent =
           'Please complete the required fields and check your email address.';
         form.reportValidity();
         return;
       }
-      status.textContent =
-        'Your details are ready for review, but this prototype does not send inquiries. A secure submission endpoint must be connected before launch.';
-      status.focus?.();
+      const fields = new FormData(form);
+      if (fields.has('botcheck')) {
+        status.textContent = 'Your request was blocked by spam protection.';
+        return;
+      }
+
+      submitButton.disabled = true;
+      status.textContent = 'Sending your request…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fields)),
+          signal: AbortSignal.timeout(15000),
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          status.textContent = response.status === 429
+            ? 'Too many requests. Please wait a moment before trying again.'
+            : 'Your request could not be sent. Please try again or call Paramount Renovations.';
+          return;
+        }
+        form.reset();
+        status.textContent = 'Thanks. Your estimate request was sent.';
+      } catch {
+        status.textContent = 'We couldn’t confirm your request was sent. Please try again or call Paramount Renovations.';
+      } finally {
+        submitButton.disabled = false;
+}
     });
   }
 })();
